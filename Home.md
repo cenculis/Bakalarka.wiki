@@ -19,10 +19,10 @@ The AeroShield belongs to the family of control engineering education devices fo
 
 ![CloseUp](https://user-images.githubusercontent.com/92367957/169375811-5e10b53b-8820-4cf1-a605-7ef0586d6762.png)
 
-Note that in the assembly, four parts are 3D printed— main body, pendulum connectors, motor holder and a magnet holder. At the moment new model of the pendulum body is being designed. Feel free to download the ready-to-print [parts](https://github.com/cenculis/Bakalarka/files/8733068/AeroShield_readyToPrint.zip)
-.
+Note that in the assembly, four parts are 3D printed— main body, pendulum connectors, motor holder and a magnet holder. At the moment new model of the pendulum body is being designed. Feel free to download the ready-to-print [parts](https://github.com/cenculis/Bakalarka/files/8733068/AeroShield_readyToPrint.zip).
 
-![renderd3D](https://user-images.githubusercontent.com/92367957/169378835-dec9c4ef-2e8d-43ea-bb66-daa5f7cc0061.png)
+![rendre](https://user-images.githubusercontent.com/92367957/169413153-c710e72d-070f-4cbc-aba5-1f88341cdffd.svg)
+
 
 # <a name="api"/>Application programming interface
 
