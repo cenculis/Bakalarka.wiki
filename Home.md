@@ -30,26 +30,17 @@ Note that in the assembly, four parts are 3D printed— main body, pendulum conn
 The basic application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the AeroShield is included in the `AeroShield.h` header, which contains the `AeroClass` class that is constructed by default as the `AeroShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
 
 The summary of basic functions and the illustration below should get you started quickly:
-* Output (sensor): `FloatShield.sensorRead();` 
-* Input  (actuator): `FloatShield.actuatorWrite();`
+* Output (sensor): `AeroShield.getRawAngle();`
+* Output (current monitor): `AeroShield.currentMeasure();` 
+* Input  (actuator): `AeroShield.actuatorWrite();`
 
 ![float_actsens](https://user-images.githubusercontent.com/18485913/71261365-78823d80-233d-11ea-8258-1c32df398e05.png)
 
-The following subsections describe the methods used to access the input and output of the FloatShield. Note that before you begin an experiment you must initialize the hardware by calling
+The following subsections describe the methods used to access the input and outputs of the AeroShield. Note that before you begin an experiment you must initialize the hardware by calling `AeroShield.begin();` which launches the I2C interface and check if rotational encoder detects magnet needed for angle reading.
 
-`FloatShield.begin();`
+The rotational encoder provides angle readings in form of 12-bit unsigned integer, but for the ease of interpetation the output should be scaled to the range of 0–360°. Though in some cases scaling to the range of 0-100% is better for uniform scaling across all variables. 
 
-which launches the I2C interface and starting the time of flight (TOF) sensor itself.
-
-Although the sensor provides distance readings directly in millimeters, the outputs should be scaled to the range of 0–
-100% in order to use the Serial Plotter functionality, where all outputs are scaled to the same axis. The calibration
-procedure is called by
-
-`FloatShield.calibrate();`
-
-finding the minimal and maximal distance readings and map these values to percentages. Later on, one may check
-whether the calibration procedure was invoked or not by the `wasCalibrated()` method and access the minimal
-and maximal distance of the ball from the sensor by executing `returnMinDistance()` and `returnMaxDistance()`.
+Afte shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal angle reading and correspondingly map these values to percentages(angle in degrees). After calibration, minimal angle value is stored in the form of global variable `startAngle`, in the case of later use.
 
 ### Output
 The position of the ball is read by
