@@ -48,12 +48,12 @@ The rotational encoder provides angle readings in form of 12-bit unsigned intege
 After shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal and maximal angle and correspondingly map these values to percentage[0-100%]/angle [0-360°]. After calibration, minimal angle value is stored in the form of global variable `startAngle` in the case of later use.
 
 ### Output
-The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by mapping function. Alternatively, `convertRawAngleToDegrees()` gives us an angle reading which is not calibrated so the resting position of pendulum is not necessary 0°.
+The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by mapping function. 
 
 The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which gives us an averaged out current reading in the form of floating point number. Currently new process of low-pass filtering is being tested, to filter out noise made by operating the motor with PWM signals. 
 
 ### Input
-By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms, in the for of changing the PWM signal. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then send to the Arduino pin `5`, which can deliver PWM signal to the PCB circuitry.
+By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then send to the Arduino pin `D5`, which can deliver PWM signal to the PCB circuitry.
 
 User set reference is acquired from the potentiometer by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 [%].
 
