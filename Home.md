@@ -96,27 +96,27 @@ The same experiment can be conveniently launched from the MATLAB API as well, se
 
 <img src="https://user-images.githubusercontent.com/92367957/169534757-6d91c5f7-c513-4b05-876d-a925a454e68a.png" width="650">
 
-The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/tree/master/simulink/examples/AeroShield/AeroShield_PID) for discrete saturated PID control of the process. You only need to select the 'AeroShield' block from the API library to implement the input/output of the hardware and the 'AeroShield' block to choose between manual or automatc trajectory. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
+The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/tree/master/simulink/examples/AeroShield/AeroShield_PID) for discrete saturated PID control of the process. You only need to select the 'AeroShield' block from the API library to implement the input/output of the hardware and the 'Reference read' block to choose between manual or automatc trajectory. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
 
-![SimulinkPID](https://user-images.githubusercontent.com/92367957/169536305-3e9d2461-fe3f-4fc5-83a5-f222cbe64c53.png)
+<img src="https://user-images.githubusercontent.com/92367957/169539695-0eb6d07f-2d36-43e9-ba40-a86663f55334.png" width="700">
 
 After selecting the External mode the block scheme is transcribed into C/C++ code, which is then compiled to AVR-specific machine code and downloaded to the MCU. The application runs stand-alone on the MCU while providing basic interaction with the host PC. You may use switches, sliders and knobs to select reference levels and inspect the response live using a 'Scope'.
 
-![float_scope](https://user-images.githubusercontent.com/18485913/71280128-ab86fa00-235a-11ea-8f4a-45a9198b9a3a.png)
+<img src="https://user-images.githubusercontent.com/92367957/169540661-d78ee2b7-a537-4351-bfc4-322421d50399.png" width="700">
 
 Note that the provided MATLAB and Simulink APIs enable to exploit full high-level mathematic power of MATLAB in order to create and test more complex estimation and control algorithms. 
 
 # <a name="hardware"/>Detailed hardware description
-The FloatShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
+The AeroShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
 
 ## <a name="circuit"/>Circuit design
-The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the FloatShield from [here](https://github.com/gergelytakacs/AutomationShield/files/1934584/Float_scheme.zip).
+The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the FloatShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
 
-![float_pcb](https://user-images.githubusercontent.com/18485913/71244839-b4081200-2313-11ea-8cb3-41aff3b5493e.png)
+<img src="https://user-images.githubusercontent.com/92367957/169541519-65017528-ee4f-4bd7-bdb5-e98581f5ae95.png" width="700">
+<img src="https://user-images.githubusercontent.com/92367957/169549529-ed8c52c1-d6a0-4156-a40a-f1cb5676422e.png" width="500">
 
-The fan and the TOF sensor are only represented by their connectors, while we assume that 12 V external power is drawn through the VIN pin of the Arduino (a).
 
-The fan is powered by an N-channel MOSFET **C1** (l), and driven by the D3 PWM capable microcontroller pin through an 1 kΩ current limiting resistor **R1** (m). Floating states are handled by a 10 kΩ pull-down resistor **R2** (n), while a diode **D1** (o) ensures back electromotive-force (EMF) protection. A connector (p) finally leads to the fan terminals. Since the fan requires 12 V and more current than the USB-powered Arduino can handle, a separate wall adapter power supply is required to operate the device.
+The motor **M1** is powered by an N-channel MOSFET **Q1**, and driven by the D5 PWM capable microcontroller pin through an 100Ω current limiting resistor **R8**. Floating states are handled by a 10 kΩ pull-down resistor **R9**, while a diode **D1** ensures back electromotive-force (EMF) protection. A motor is connected to the connector **M1**. Since the motor requires 12 V and more current than the USB-powered Arduino can handle, a separate wall adapter power supply is required to operate the device. The operating voltage of the motor is 4,7 V so buck down converter **U1** steps-down the voltage, using custom made resistors **R1/2/3**, capacitors **C1/2** and coil **L1** layout. 
 
 The TOF sensor is integrated to a convenient open-source breakout board, thus it can be effortlessly connected (q) to the I2C bus of the Arduino (SDA,SCL).
 
@@ -125,38 +125,29 @@ Finally, the potentiometer **POT1** (r) runner is attached to the A0 ADC capable
 ## <a name="parts"/>Parts
 To make a FloatShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
-| Part    	| Name               	| Type/Value/Note                                                     	| PCS 	|
-|-----------	|--------------------	|-----------------------------------------------------------------	|-------|
-| (b)       	| PCB                	| FR4, 2 layer, 1.6mm thick                                      	| 1    	|
-| (c)       	| Fan                	| Axial, 12 V, 40X40 mm, 24.0 CFM; e.g. Sunon PMD1204PQB1       	| 1    	|
-| (d)       	| Tube clamp         	| 3D printed, 16g filament, print time 2:24h                      	| 1    	|
-| (e)       	| Tube               	| Clear, Ø35.5 mm, wall approx. 0.6mm, 0.4m; e.g. no. 113816 	        | 0.4m 	|
-| (f)       	| Ball               	| Cork, Ø30 mm; e.g. no. 108269                                 	| 1    	|
-| (g)       	| Tube flange        	| 3D printed, 5.8g filament, print time 57min                    	| 1    	|
-| (h)       	| Sensor holder      	| 3D printed, 4g filament, print time 43min                      	| 1    	|
-| (i)       	| Sensor             	| ST Microelectronics VL5310X TOF sensor on a breakout board      	| 1    	|
-| (j)       	| Wire               	| 1m, 4 lead, 0.15mm2, multi-conductor ribbon; e.g. VFL 4x0,14    	| 1    	|
-| (k)       	| Cable shaft        	| U-shape, 8x330mm, ASA polymer; e.g. 11796                     	| 1    	|
-| (l), C1    	| MOSFET             	| IRF520, TO-220AB, e.g. IRF520NPBF                               	| 1    	|
-| (m), R1   	| Resistor           	| 1kΩ, 2.5x6.8mm, THT                                             	| 1    	|
-| (n), R2   	| Resistor           	| 10kΩ, 2.5x6.8mm, THT                                            	| 1    	|
-| (o), D1   	| Diode              	| 1N4001, e.g 1N4001-DCO                                          	| 1    	|
-| (p)       	| Connector (fan)    	| 2x1 pin, 0.1" pitch; e.g. TE Connectivity 280358               	| 1    	|
-| (p), J2   	| Jumper (fan)       	| 2x1 pin, 0.1" pitch; e.g. TE Connectivity 280370-2               	| 1    	|
-| (q)       	| Connector (sensor) 	| 6x1 pin, 0.1" pitch; e.g. TE Connectivity 280360                 	| 1    	|
-| (q), J1   	| Jumper (sensor)    	| 6x1 pin, 0.1" pitch; e.g. TE Connectivity 280372-2              	| 1    	|
-| (q),(p)   	| Connector pins     	| e.g. TE Connectivity 182206-2                                 	| 14   	|
-| (r)       	| Turning knob       	| 5x18.7mm; e.g. ACP 14187-NE                                     	| 1    	|
-| (r), POT1 	| Potentiometer      	| 10kΩ                                                            	| 1    	|
-| (s)       	| Header             	| 10x1 pin, female, long, stackable, 0.1" pitch                  	| 1    	|
-| (s)       	| Header             	| 8x1 pin, female, long, stackable, 0.1" pitch                   	| 2    	|
-| (s)       	| Header             	| 6x1 pin, female, long, stackable, 0.1" pitch                   	| 1    	|
-| -         	| Bolts              	| DIN 912 M3x40                                                 	| 4    	|
-| -         	| Bolts              	| DIN 912 M3x16                                                 	| 2    	|
-| -         	| Nuts               	| DIN 934 M3                                                      	| 6    	|
-| -         	| Screws             	| DIN 7981F 2.9x9.5                                             	| 2    	|
-| -         	| Washers            	| DIN125 A 3.2x7x0.5 Polyamide washers                          	| 4    	|
-| -         	| Standoffs          	| TFM-M3/10                                                       	| 4    	|
+| part      | name                | Type/Value/Note          | PCS   |
+|---------- |-------------------- |--------------------------|-------|
+| C1-4 +2   | Capacitor           | SMD, sot23               | 6     |
+| D1        | Dióda               | 1N400IG                  | 1     | 
+| J1        | FFC connector       | FFC 4pin                 | 2     | 
+| L1        | Coil                | IND1210                  | 1     | 
+| M1        | Motor connector     | JST-XH 2,54              | 1     |  
+| M1        | Motor               | Howellp 7x20mm Motor     | 1     | 
+| POT1      | Potentiometer       | CA14                     | 1     | 
+| Q1        | Mosfet              | pmv45en2                 | 1     | 
+| R1-9      | Resistor            | SMD, sot23               | 9     |  
+| U1        | Buck converter      | TPS56339                 | 1     |  
+| U2        | Shunt monitor       | INA169/NA                | 1     | 
+| U3        | Hall sensor         | AS5600                   | 1     |
+| -         | 3D Printed parts    | Body, connectors         | 4     |
+| -         | Ball bearings       | BB-694-B180-30-ES IGUS   | 2     |
+| -         | FFC cables          | 4 pin, min. length 15cm  | 1     |
+| -         | Motor cables        | min. length 35cm         | 1     | 
+| -         | Bolts               | 4x M3x40 4x M4x15        | 8     | 
+| -         | Carbone tubes       | 2x10cm Øint: 4mm         | 2     | 
+| -         | PCB shield          | JLCPCB                   | 1     |   
+| -         | PCB brakout         | JLCPCB                   | 1     | 
+| -         | Nuts                | M4                       | 4     |
 
 Note that the total cost of the above components and thus of the entire FloatShield is no more than $30 excluding labor and postage.
 
@@ -165,11 +156,14 @@ The printed circuit board has been designed in the Freeware version of the [DIPT
 
 The assembled shield is fixed mechanically and electrically to the Arduino board through stackable header pins. The location of the components is also illustrated in the PCB layout below. The axial fan is mounted to the board on standoffs and a hole cut at the manufacturing stage of the PCB increases the air intake capacity.
 
-<img width="500" alt="pcbfront" src="https://user-images.githubusercontent.com/37963774/39986438-ef45542e-5761-11e8-8869-8ff14c35a95a.png">
-<img width="500" alt="pcbback" src="https://user-images.githubusercontent.com/37963774/39986439-ef812314-5761-11e8-88a9-eab1ce675225.png">
+<img width="500" alt="pcbFront" src="https://user-images.githubusercontent.com/92367957/169549762-0e1e95af-8825-408b-aebf-c096c23f44c8.png">
+<img width="500" alt="pcbBack" src="https://user-images.githubusercontent.com/92367957/169549758-d3ea9408-d0f5-4cdb-82f9-88305d939af5.png">
+<img width="250" alt="pcbBreakoutBack" src="https://user-images.githubusercontent.com/92367957/169550024-2dce734c-a39d-41ea-841f-86130b06e26c.png">
+<img width="250" alt="pcbBreakoutFront" src="https://user-images.githubusercontent.com/92367957/169550028-c6e83699-5825-4eef-99cf-415a74f5e4d5.png">
+
 
 # <a name="about"/>About
-This shield was designed and created as a term project at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2017/2018.
+This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2021/2022.
 
 ## <a name="authors"/>Authors
 * 3D-model design: Peter Tibenský
