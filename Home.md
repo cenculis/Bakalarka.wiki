@@ -121,19 +121,19 @@ The motor **M1** is powered by an N-channel MOSFET **Q1**, and driven by the D5 
 
 The operating voltage of the motor is 4,7 V so buck down converter **U1** steps-down the voltage, using custom made resistors **R1/2/3**, capacitors **C1/2** and coil **L1** layout. 
 
-Microchip **U2** is responsible for meassuring the current drawn by the motor. It is done so by comparing the voltage drop across the shunt resistor **R4**. On the output of the current monitor there is a 10 kΩ pull-down resistor **R5**. On both V+ and VIN+ there are a filter capacitors  **C3/4**
+Microchip **U2** is responsible for meassuring the current drawn by the motor. It is done so by comparing the voltage drop across the shunt resistor **R4**. On the output of the current monitor there is a 10 kΩ pull-down resistor **R5**. On both V+ and VIN+ there are a filter capacitors **C3/4**.
 
-The angle encoder is integrated to custom made breakout board, with two cappacitors **C1/2**, and is connected to the I2C bus connectors of the Arduino (SDA,SCL) with a connector **J1/2**. Angle is read by hall sensor AS5600 **U3** which also needs two 4.7 kΩ pull-up resistors **R6/7** on the I2C connections. 
+The angle encoder is integrated to custom made breakout board, with two capacitors **C1/2**, and is connected to the I2C bus connectors of the Arduino (SDA,SCL) with a connector **J1/2**. Angle is read by hall sensor AS5600 **U3** which also needs two 4.7 kΩ pull-up resistors **R6/7** on the I2C connections. 
 
 Last but not least, the potentiometer **POT1** runner is attached to the A3 ADC capable pin of the board.
 
 ## <a name="parts"/>Parts
-To make a AeroShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
+To make an AeroShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
 | part      | name                | Type/Value/Note          | PCS   |
 |---------- |-------------------- |--------------------------|-------|
 | C1-4 +2   | Capacitor           | SMD, sot23               | 6     |
-| D1        | Dióda               | 1N400IG                  | 1     | 
+| D1        | Diod                | 1N400IG                  | 1     | 
 | J1        | FFC connector       | FFC 4pin                 | 2     | 
 | L1        | Coil                | IND1210                  | 1     | 
 | M1        | Motor connector     | JST-XH 2,54              | 1     |  
