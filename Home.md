@@ -77,21 +77,20 @@ An even more intuitive to create control loops and perform live experiments is t
 
 All the necessary functions of the AeroShield are build into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
 
-The Simulink API custom library retains the naming convention and features for individual input and output blocks ('Actuator Write', 'Angle Read' and 'Reference Read') and a comprehensive block representing the entire device is also available ('AeroShield').
+The Simulink API custom library retains the naming convention and features for individual input and output blocks ('Reference Read', 'Actuator Write' and 'Angle Read') and a comprehensive block representing the entire device is also available ('AeroShield').
 
 <img src="https://user-images.githubusercontent.com/92367957/169512684-bba39591-a5ac-409c-a9b9-4b5a581b9d98.png" width="700"> 
-
 
 In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Simulink](https://www.mathworks.com/downloads/) is transcribed into C/C++, then compiled to machine code and uploaded to the microcontroller unit (MCU). In other words, code is run directly on the microcontroller. Simulink not only transcribes the block schemes for hardware, it also maintains the connection between the development computer and MCU. This way controllers can be fine-tuned in a live session, or data may be displayed and logged conveniently.
 
 # <a name="examples"/>Examples
 
 ## <a name="control"/>Feedback control
-For a start you may want to experiment with a closed-loop control of the levitating ball's position by the proportional–integral–derivative controller (PID) algorithm.
+For a start you may want to experiment with a closed-loop control of the pendulum position by the proportional–integral–derivative controller (PID) algorithm.
 
-The implementation of PID control in C/C++ is demonstrated by a [worked example](https://github.com/gergelytakacs/AutomationShield/blob/master/examples/FloatShield/FloatShield_PID/FloatShield_PID.ino), which makes use of the interrupt-driven sampling subsystem of the AutomationShield library, and also its built-in input-saturated absolute-form PID method with integral windup handling by clamping. The progress of the experiments can be followed in real time through the Serial Plotter of the Arduino IDE or logged in MATLAB. Note that reference tracking is fairly accurate for the complex dynamics, while comparing inputs to the outputs exposes the nonlinearity of the system.
+The implementation of PID control in C/C++ is demonstrated by an [example](https://github.com/gergelytakacs/AutomationShield/tree/master/examples/AeroShield/AeroShield_PID), which makes use of the interrupt-driven sampling subsystem of the AutomationShield library, and also its built-in input-saturated absolute-form PID method with integral windup handling by clamping. The progress of the experiments can be followed in real time through the Serial Plotter of the Arduino IDE or logged in MATLAB.
 
-![float_pid](https://user-images.githubusercontent.com/18485913/71278045-cce5e700-2356-11ea-9525-90e0965ba885.png)
+<img src="https://user-images.githubusercontent.com/92367957/169522973-14250f75-6031-4c05-837f-8c94000d2e67.png" width="800"> 
 
 The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/blob/master/matlab/examples/FloatShield/FloatShield_PID.m). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
 
