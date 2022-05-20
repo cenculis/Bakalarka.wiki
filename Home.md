@@ -52,16 +52,9 @@ The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the
 The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which gives us an averaged out current reading in the form of floating point number. Currently new process of low-pass filtering is being tested, to filter out noise made by operating the motor with PWM signals. 
 
 ### Input
-By supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);`
+By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms, in the for of changing the PWM signal. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then send to the Arduino pin `5`, which can deliver PWM signal to the PCB circuitry.
 
-method, the user can set the power sent to the fan through the power circuitry. This method checks for constraints to
-avoid overflow, maps the input to 8-bit PWM integers, then sends it to the D3 pin of the Arduino.
-
-Finally, user reference from the potentiometer is acquired by calling
-
-`r=FloatShield.referenceRead();`
-
-returning the position of the potentiometer runner as a floating point scaled to 0–100 (%).
+User set reference from the potentiometer is acquired by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 (%).
 
 ## <a name="matlab"/>MATLAB API
 If you cannot program in C/C++ just yet, you may want to try out the MATLAB API for the FloatShield that enables to access the hardware through the [MATLAB](https://www.mathworks.com/downloads/) command line and scripts. It utilizes the [The MATLAB Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/47522-matlab-support-package-for-arduino-hardware) which enables communication between the Arduino prototyping platform and the development computer.
