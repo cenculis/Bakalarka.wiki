@@ -173,5 +173,5 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 ## <a name="authors"/>Authors
 * 3D-model design: Peter Tibenský
 * Hardware design: Peter Tibenský
-* Software design: Peter Tibenský(R2, R3), Ján Boldocký(R1), Denis Skokan(R1), Dávid Vereš(R1), Tadeas Vojtko(R1)
+* Software design: Ján Boldocký(R1), Denis Skokan(R1), Dávid Vereš(R1), Tadeas Vojtko(R1), Peter Tibenský(R2, R3)
 * Wiki documentation: Peter Tibenský
