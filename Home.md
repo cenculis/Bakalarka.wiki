@@ -38,7 +38,7 @@ The summary of basic functions and the illustration below should get you started
 * Output (current monitor): `AeroShield.currentMeasure();` 
 * Input  (actuator): `AeroShield.actuatorWrite();`
 
-![float_actsens](https://user-images.githubusercontent.com/18485913/71261365-78823d80-233d-11ea-8258-1c32df398e05.png)
+![inputsandou](https://user-images.githubusercontent.com/92367957/169578848-93e973ec-bc11-42de-a85f-a23be71d5339.png)
 
 The following subsections describe the methods used to access the input and outputs of the AeroShield. Note that before you begin an experiment you must initialize the hardware by calling `AeroShield.begin();` which launches the I2C interface and check if rotational encoder detects magnet needed for angle reading.
 
