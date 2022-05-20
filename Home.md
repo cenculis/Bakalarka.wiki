@@ -112,7 +112,7 @@ The AeroShield is an open hardware product, you are free to make your own device
 ## <a name="circuit"/>Circuit design
 The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the FloatShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
 
-<img src="https://user-images.githubusercontent.com/92367957/169541519-65017528-ee4f-4bd7-bdb5-e98581f5ae95.png" width="700">
+<img src="https://user-images.githubusercontent.com/92367957/169541519-65017528-ee4f-4bd7-bdb5-e98581f5ae95.png" width="800">
 <img src="https://user-images.githubusercontent.com/92367957/169549529-ed8c52c1-d6a0-4156-a40a-f1cb5676422e.png" width="500">
 
 
@@ -156,8 +156,8 @@ The printed circuit board has been designed in the Freeware version of the [DIPT
 
 The assembled shield is fixed mechanically and electrically to the Arduino board through stackable header pins. The location of the components is also illustrated in the PCB layout below. The axial fan is mounted to the board on standoffs and a hole cut at the manufacturing stage of the PCB increases the air intake capacity.
 
-<img width="500" alt="pcbFront" src="https://user-images.githubusercontent.com/92367957/169549762-0e1e95af-8825-408b-aebf-c096c23f44c8.png">
-<img width="500" alt="pcbBack" src="https://user-images.githubusercontent.com/92367957/169549758-d3ea9408-d0f5-4cdb-82f9-88305d939af5.png">
+<img width="450" alt="pcbFront" src="https://user-images.githubusercontent.com/92367957/169549762-0e1e95af-8825-408b-aebf-c096c23f44c8.png">
+<img width="450" alt="pcbBack" src="https://user-images.githubusercontent.com/92367957/169549758-d3ea9408-d0f5-4cdb-82f9-88305d939af5.png">
 <img width="250" alt="pcbBreakoutBack" src="https://user-images.githubusercontent.com/92367957/169550024-2dce734c-a39d-41ea-841f-86130b06e26c.png">
 <img width="250" alt="pcbBreakoutFront" src="https://user-images.githubusercontent.com/92367957/169550028-c6e83699-5825-4eef-99cf-415a74f5e4d5.png">
 
