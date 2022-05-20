@@ -21,10 +21,12 @@ The AeroShield belongs to the family of control engineering education devices fo
 
 Note that in the assembly, four parts are 3D printed— main body, pendulum connectors, motor holder and a magnet holder. At the moment new model of the pendulum body is being designed. Feel free to download the ready-to-print [parts](https://github.com/cenculis/Bakalarka/files/8733068/AeroShield_readyToPrint.zip).
 
-<img src="https://user-images.githubusercontent.com/92367957/169414241-1a484a24-ca2f-40e8-b368-f8dce5818a2b.png" width="250"> 
-<img src="https://user-images.githubusercontent.com/92367957/169414245-d5d2e4f9-9606-49ba-bde8-c6ff8f5f90da.png" width="200">
-<img src="https://user-images.githubusercontent.com/92367957/169414248-9470a769-05c0-4a88-8430-77fd8a06cbfc.png" width="250">
-<img src="https://user-images.githubusercontent.com/92367957/169414250-588479b0-9093-4e0b-8257-482a004180ca.png" width="200">
+
+<img src="https://user-images.githubusercontent.com/92367957/169500167-15a40533-9bec-4a62-82fc-11c61c7dca08.png" width="200"> 
+<img src="https://user-images.githubusercontent.com/92367957/169500550-be858345-2ec1-4d44-ab81-89717f68fb2b.png" width="270"> 
+<img src="https://user-images.githubusercontent.com/92367957/169500558-a874d23e-f622-4491-a1b3-aaa4bd5b91af.png" width="270"> 
+<img src="https://user-images.githubusercontent.com/92367957/169500566-52090c3e-1707-4d6e-bd2f-7586d2d8d436.png" width="300"> 
+
 
 # <a name="api"/>Application programming interface
 
@@ -45,16 +47,12 @@ The rotational encoder provides angle readings in form of 12-bit unsigned intege
 Afte shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal angle reading and correspondingly map these values to percentages(angle in degrees). After calibration, minimal angle value is stored in the form of global variable `startAngle`, in the case of later use.
 
 ### Output
-The position of the ball is read by
+The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by mapping function. Alternatively, `convertRawAngleToDegrees()` gives us an angle reading, which is not calibrated, so the resting position of pendulum is not necessary 0°.
 
-`y=FloatShield.sensorRead();`
-
-returning the scaled distance inside the tube as a floating point value from within the range of 0–100 (%). Alternatively, `sensorReadDistance()` reports the distance between the sensor and the ball in millimeters, while `sensorReadAltitude()` gives its altitude relative to ground.
+The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which gives us an averaged out current reading in the form of floating point number. Currently new process of low-pass filtering is being tested, to filter out noise made by operating the motor with PWM signals. 
 
 ### Input
-By supplying the input power `u` in the range of 0–100 (%) to the
-
-`FloatShield.actuatorWrite(u);`
+By supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);`
 
 method, the user can set the power sent to the fan through the power circuitry. This method checks for constraints to
 avoid overflow, maps the input to 8-bit PWM integers, then sends it to the D3 pin of the Arduino.
