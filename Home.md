@@ -90,7 +90,7 @@ For a start you may want to experiment with a closed-loop control of the pendulu
 
 The implementation of PID control in C/C++ is demonstrated by an [example](https://github.com/gergelytakacs/AutomationShield/tree/master/examples/AeroShield/AeroShield_PID), which makes use of the interrupt-driven sampling subsystem of the AutomationShield library, and also its built-in input-saturated absolute-form PID method with integral windup handling by clamping. The progress of the experiments can be followed in real time through the Serial Plotter of the Arduino IDE or logged in MATLAB.
 
-<img src="https://user-images.githubusercontent.com/92367957/169522973-14250f75-6031-4c05-837f-8c94000d2e67.png" width="850"> 
+<img src="https://user-images.githubusercontent.com/92367957/169522973-14250f75-6031-4c05-837f-8c94000d2e67.png" width="880"> 
 
 The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/blob/master/matlab/examples/FloatShield/FloatShield_PID.m). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
 
