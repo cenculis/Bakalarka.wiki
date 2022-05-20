@@ -94,12 +94,11 @@ The implementation of PID control in C/C++ is demonstrated by an [example](https
  
 The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/tree/master/matlab/examples/AeroShield/AeroShield_PID). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
 
-<img src="https://user-images.githubusercontent.com/92367957/169534757-6d91c5f7-c513-4b05-876d-a925a454e68a.png" width="700">
+<img src="https://user-images.githubusercontent.com/92367957/169534757-6d91c5f7-c513-4b05-876d-a925a454e68a.png" width="650">
 
+The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/tree/master/simulink/examples/AeroShield/AeroShield_PID) for discrete saturated PID control of the process. You only need to select the 'AeroShield' block from the API library to implement the input/output of the hardware and the 'AeroShield' block to choose between manual or automatc trajectory. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
 
-The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/examples/FloatShield/FloatShield_PID.slx) for discrete saturated PID control of the process. You need only to select the 'FloatShield' block from the API library to implement the input/output of the hardware. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
-
-![float_scheme](https://user-images.githubusercontent.com/18485913/71279700-b8efb480-2359-11ea-9d8b-cdec066660e6.png)
+![SimulinkPID](https://user-images.githubusercontent.com/92367957/169536305-3e9d2461-fe3f-4fc5-83a5-f222cbe64c53.png)
 
 After selecting the External mode the block scheme is transcribed into C/C++ code, which is then compiled to AVR-specific machine code and downloaded to the MCU. The application runs stand-alone on the MCU while providing basic interaction with the host PC. You may use switches, sliders and knobs to select reference levels and inspect the response live using a 'Scope'.
 
