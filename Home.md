@@ -15,7 +15,7 @@
 
 
 # <a name="intro"/>Introduction
-The AeroShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of AeroShield consists of a small mator, mouted to the end of pendulum which has a rotational encoder with a magnet connected to it. The pendulum and the rotational encoder are mounted by 3D printed parts. The goal is to control the position of the pendulum by changing the lift created by the motor. User may regulate power of the motor manually—using a potentiometer, or by switching to pre-programmed trajectory. Output from both of the options is then scaled to a pulse width modulated signal (PWM).
+The AeroShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of AeroShield consists of a small motor, mouted to the end of pendulum which has a rotational encoder with a magnet connected to it. The pendulum and the rotational encoder are supported by 3D printed parts. The goal is to control the position of the pendulum by changing the lift created by the motor. User may regulate power of the motor manually—using a potentiometer, or by switching to pre-programmed trajectory. Output from both of the options is then scaled to a pulse width modulated signal (PWM).
 
 ![CloseUp](https://user-images.githubusercontent.com/92367957/169375811-5e10b53b-8820-4cf1-a605-7ef0586d6762.png)
 
@@ -43,9 +43,9 @@ The summary of basic functions and the illustration below should get you started
 
 The following subsections describe the methods used to access the input and outputs of the AeroShield. Note that before you begin an experiment you must initialize the hardware by calling `AeroShield.begin();` which launches the I2C interface and check if rotational encoder detects magnet needed for angle reading.
 
-The rotational encoder provides angle readings in form of 12-bit unsigned integer, but for the ease of interpetation the output should be scaled to the range of 0–360°. Though in some cases scaling to the range of 0-100% is better for uniform scaling across all variables. 
+The rotational encoder provides angle readings in form of a 12-bit unsigned integer, but for the ease of interpetation the output should be scaled to the range of 0–360°. Though in some cases scaling to the range of 0-100% is better for uniform scaling across all variables. 
 
-After shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal and maximal angle and correspondingly map these values to percentage[0-100%]/angle [0-360°]. After calibration, minimal angle value is stored in the form of global variable `startAngle` in the case of later use.
+After shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal and maximal angle and correspondingly maps these values to percentage[0-100%]/angle [0-360°]. After calibration, minimal angle value is stored in the form of global variable `startAngle` in the case of later use.
 
 ### Output
 The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by mapping function. 
@@ -53,7 +53,7 @@ The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the
 The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which gives us an averaged out current reading in the form of floating point number. Currently new process of low-pass filtering is being tested, to filter out noise made by operating the motor with PWM signals. 
 
 ### Input
-By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then send to the Arduino pin `D5`, which can deliver PWM signal to the PCB circuitry.
+By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then sent to the Arduino pin `D5`, which can deliver PWM signal to the PCB circuitry.
 
 User set reference is acquired from the potentiometer by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 [%].
 
@@ -111,7 +111,7 @@ Note that the provided MATLAB and Simulink APIs enable to exploit full high-leve
 The AeroShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
 
 ## <a name="circuit"/>Circuit design
-The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the FloatShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
+The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the AeroShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
 
 <img src="https://user-images.githubusercontent.com/92367957/169541519-65017528-ee4f-4bd7-bdb5-e98581f5ae95.png" width="1000">
 <img src="https://user-images.githubusercontent.com/92367957/169549529-ed8c52c1-d6a0-4156-a40a-f1cb5676422e.png" width="500">
