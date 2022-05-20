@@ -74,9 +74,9 @@ effort.
 The operation of the MATLAB API is otherwise completely identical to the before mentioned Arduino version. Therefore methods such as `calibrate()`, `actuatorWrite()` and `referenceRead()` are all implemented for the AeroShield in MATLAB library.
 
 ## <a name="simulink"/>Simulink API
-An even more intuitive to create control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the hardware functionality.
+An even more intuitive tool for creating control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the hardware functionality.
 
-All the necessary functions of the AeroShield are build into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
+All the necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
 
 The Simulink API custom library retains the naming convention and features for individual input and output blocks ('Reference Read', 'Actuator Write' and 'Angle Read') and a comprehensive block representing the entire device is also available ('AeroShield').
 
@@ -101,7 +101,7 @@ The same feedback control loop can be built even easier using the Simulink API. 
 
 <img src="https://user-images.githubusercontent.com/92367957/169539695-0eb6d07f-2d36-43e9-ba40-a86663f55334.png" width="700">
 
-After selecting the External mode the block scheme is transcribed into C/C++ code, which is then compiled to AVR-specific machine code and downloaded to the MCU. The application runs stand-alone on the MCU while providing basic interaction with the host PC. You may use switches, sliders and knobs to select reference levels and inspect the response live using a 'Scope'.
+After selecting the External mode, the block scheme is transcribed into C/C++ code, which is then compiled to AVR-specific machine code and downloaded to the MCU. The application runs stand-alone on the MCU while providing basic interaction with the host PC. You may use switches, sliders and knobs to select reference levels and inspect the response live using a 'Scope'.
 
 <img src="https://user-images.githubusercontent.com/92367957/169540661-d78ee2b7-a537-4351-bfc4-322421d50399.png" width="700">
 
@@ -175,3 +175,5 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 * Hardware design: Ján Boldocký(R1, Breakout), Denis Skokan(R1, Breakout), Dávid Vereš(R1, Breakout), Tadeas Vojtko(R1, Breakout), Peter Tibenský(R2, R3)
 * Software design: Peter Tibenský
 * Wiki documentation: Peter Tibenský
+
+lubkam slavku a dakujem
