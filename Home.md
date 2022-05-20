@@ -54,31 +54,33 @@ The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which
 ### Input
 By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, user can control the motor rpms, in the for of changing the PWM signal. This method also constrains the output value to avoid overflow and maps the input to 8-bit PWM integer. Output of this method is then send to the Arduino pin `5`, which can deliver PWM signal to the PCB circuitry.
 
-User set reference from the potentiometer is acquired by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 (%).
+User set reference is acquired from the potentiometer by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 [%].
 
 ## <a name="matlab"/>MATLAB API
-If you cannot program in C/C++ just yet, you may want to try out the MATLAB API for the FloatShield that enables to access the hardware through the [MATLAB](https://www.mathworks.com/downloads/) command line and scripts. It utilizes the [The MATLAB Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/47522-matlab-support-package-for-arduino-hardware) which enables communication between the Arduino prototyping platform and the development computer.
+If you cannot program in C/C++ just yet, you may want to try out the MATLAB API for the AeroShield that enables to access the hardware through the [MATLAB](https://www.mathworks.com/downloads/) command line and scripts. It utilizes the [MATLAB Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/47522-matlab-support-package-for-arduino-hardware) which enables communication between the Arduino prototyping platform and the development computer.
 
-To prevent confusion between the C/C++ and the MATLAB API, the two interfaces are as similar as possible. The MATLAB API is written in object-oriented script and the user must first create an instance from the class:
+To prevent confusion between the C/C++ and the MATLAB API, the two interfaces are as similar as possible. The MATLAB API is written in object-oriented script and the user must first create an instance from the class: 
 
-`FloatShield=FloatShield;`
+`AeroShield=AeroShield;` 
 
-Using MATLAB with Arduino does not compile m-script to hardware, thus invoking
+AeroShield is then initialized by calling 
 
-`HeatShield.begin();`
+`AeroShield.begin();` 
 
-will simply load a server code to the microcontroller, unless it is not already present. This means that the closed-loop
-control by the API in MATLAB is not quasi real-time, since commands are transferred through the serial link between the board and the computer and may be affected by transfer speed or operating system behavior. However, being able to use the high-level MATLAB script allows you to run live experiments under this already familiar software platform and, most importantly, to create and test more advanced control frameworks with minimal
+which will simply load a server code to the microcontroller, unless it is not already present. This means that the closed-loop control by the API in MATLAB is not quasi real-time, since commands are transferred through the serial link between the board and the computer and may be affected by transfer speed or operating system behavior. However, being able to use the high-level MATLAB script allows you to run live experiments under this already familiar software platform and, most importantly, to create and test more advanced control frameworks with minimal
 effort.
 
-The operation of the MATLAB API is otherwise completely identical to the aforementioned Arduino version. Therefore methods such as `calibrate()`, `sensorRead()`, `actuatorWrite()` and `referenceRead()` are all implemented for the FloatShield in MATLAB.
+The operation of the MATLAB API is otherwise completely identical to the before mentioned Arduino version. Therefore methods such as `calibrate()`, `sensorRead()`, `actuatorWrite()` and `referenceRead()` are all implemented for the AeroShield in MATLAB library.
 
 ## <a name="simulink"/>Simulink API
-An even more intuitive to create control loops and perform live experiments is the Simulink API for the HeatShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the hardware functionality.
+An even more intuitive to create control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the hardware functionality.
 
-The collection of the algorithmic blocks will be then available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/FloatLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications. The Simulink API retains the naming convention and features for individual input and output blocks ('Actuator Write', 'Sensor Read' and 'Reference Read') and a comprehensive block representing the entire device is also available ('FloatShield').
+All the necessary functions of the AeroShield are build into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
 
-![float_blocks](https://user-images.githubusercontent.com/18485913/71268008-3c0a0e00-234c-11ea-9bea-8acd2670d89a.png)
+The Simulink API custom library retains the naming convention and features for individual input and output blocks ('Actuator Write', 'Sensor Read' and 'Reference Read') and a comprehensive block representing the entire device is also available ('FloatShield').
+
+<img src="https://user-images.githubusercontent.com/92367957/169512684-bba39591-a5ac-409c-a9b9-4b5a581b9d98.png" width="700"> 
+
 
 In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Simulink](https://www.mathworks.com/downloads/) is transcribed into C/C++, then compiled to machine code and uploaded to the microcontroller unit (MCU). In other words, code is run directly on the microcontroller. Simulink not only transcribes the block schemes for hardware, it also maintains the connection between the development computer and MCU. This way controllers can be fine-tuned in a live session, or data may be displayed and logged conveniently.
 
