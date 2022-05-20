@@ -23,8 +23,8 @@ Note that in the assembly, four parts are 3D printed— main body, pendulum conn
 
 
 <img src="https://user-images.githubusercontent.com/92367957/169500167-15a40533-9bec-4a62-82fc-11c61c7dca08.png" width="180"> 
-<img src="https://user-images.githubusercontent.com/92367957/169500550-be858345-2ec1-4d44-ab81-89717f68fb2b.png" width="250"> 
-<img src="https://user-images.githubusercontent.com/92367957/169500558-a874d23e-f622-4491-a1b3-aaa4bd5b91af.png" width="250"> 
+<img src="https://user-images.githubusercontent.com/92367957/169500550-be858345-2ec1-4d44-ab81-89717f68fb2b.png" width="220"> 
+<img src="https://user-images.githubusercontent.com/92367957/169500558-a874d23e-f622-4491-a1b3-aaa4bd5b91af.png" width="220"> 
 <img src="https://user-images.githubusercontent.com/92367957/169500566-52090c3e-1707-4d6e-bd2f-7586d2d8d436.png" width="280"> 
 
 
