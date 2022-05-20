@@ -45,7 +45,7 @@ The following subsections describe the methods used to access the input and outp
 
 The rotational encoder provides angle readings in form of 12-bit unsigned integer, but for the ease of interpetation the output should be scaled to the range of 0–360°. Though in some cases scaling to the range of 0-100% is better for uniform scaling across all variables. 
 
-After shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal angle reading and correspondingly map these values to percentages(angle in degrees). After calibration, minimal angle value is stored in the form of global variable `startAngle`, in the case of later use.
+After shield initialization, calibration procedure is called by `AeroShield.calibration();` which reads the minimal and maximal angle and correspondingly map these values to percentage[0-100%]/angle [0-360°]. After calibration, minimal angle value is stored in the form of global variable `startAngle` in the case of later use.
 
 ### Output
 The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by mapping function. Alternatively, `convertRawAngleToDegrees()` gives us an angle reading, which is not calibrated, so the resting position of pendulum is not necessary 0°.
