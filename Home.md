@@ -92,9 +92,10 @@ The implementation of PID control in C/C++ is demonstrated by an [example](https
 
 <img src="https://user-images.githubusercontent.com/92367957/169523964-86ae1e14-0286-443f-a54c-f5531b12b10b.png" width="880">
  
-The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/blob/master/matlab/examples/FloatShield/FloatShield_PID.m). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
+The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/tree/master/matlab/examples/AeroShield/AeroShield_PID). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
 
-![float_pid2](https://user-images.githubusercontent.com/18485913/71279257-0d466480-2359-11ea-815a-5cce8adc5786.png)
+<img src="https://user-images.githubusercontent.com/92367957/169534757-6d91c5f7-c513-4b05-876d-a925a454e68a.png" width="700">
+
 
 The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/examples/FloatShield/FloatShield_PID.slx) for discrete saturated PID control of the process. You need only to select the 'FloatShield' block from the API library to implement the input/output of the hardware. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
 
