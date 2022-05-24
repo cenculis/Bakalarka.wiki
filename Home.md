@@ -35,11 +35,11 @@ Note that in the assembly, four parts are 3D printed as shown in the picture bel
 The basic application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the AeroShield is included in the `AeroShield.h` header, which contains the `AeroClass` class that is constructed by default as the `AeroShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
 
 The summary of basic functions and the illustration below should get you started quickly:
-* Output (sensor): `AeroShield.getRawAngle();`
-* Output (current monitor): `AeroShield.currentMeasure();` 
-* Input  (actuator): `AeroShield.actuatorWrite();`
+* Output (Hall sensor): `AeroShield.getRawAngle();`
+* Output (Current monitor): `AeroShield.currentMeasure();` 
+* Input  (Actuator): `AeroShield.actuatorWrite();`
 
-![inputsandou](https://user-images.githubusercontent.com/92367957/169578848-93e973ec-bc11-42de-a85f-a23be71d5339.png)
+![Transparent](https://user-images.githubusercontent.com/92367957/170064238-90d8fba1-9c8b-4f66-8f34-9986fd7caac4.png)
 
 The following subsections describe the methods used to access the input and outputs of the AeroShield. Note that before you begin an experiment you must initialize the hardware by calling `AeroShield.begin();` which launches the I2C interface and check if rotational encoder detects magnet needed for angle reading.
 
