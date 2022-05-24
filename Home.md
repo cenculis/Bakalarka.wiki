@@ -176,4 +176,3 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 * Software design: Peter Tibenský
 * Wiki documentation: Peter Tibenský
 
-lubkam slavku a dakujem
